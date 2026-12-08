@@ -269,37 +269,34 @@ function cycleViewMode() {
 function setViewMode(mode) {
     currentViewMode = mode;
     const grid = document.getElementById('quotasGrid');
-    const cycleBtn = document.getElementById('cycleViewBtn');
     const sectionTitle = document.getElementById('sectionTitle');
+    const boxExemption200 = document.getElementById('boxExemption200');
 
     // Update Grid Classes for 3D flip
     if (grid) {
         grid.className = 'grid-quotas view-' + mode;
     }
 
-    // Update Cycle Button
-    if (cycleBtn) {
-        cycleBtn.classList.remove('pulse'); // Stop pulsing once clicked
-        cycleBtn.className = 'cycle-view-btn btn-' + mode;
-        
-        let modeLabel = "";
-        let nextMode = "";
-        if (mode === 'exempt') {
-            modeLabel = "פריטים פטורים";
-            nextMode = "יבוא מותנה";
-            cycleBtn.innerText = "🟢 " + modeLabel;
-        } else if (mode === 'conditional') {
-            modeLabel = "יבוא מותנה";
-            nextMode = "פריטים אסורים";
-            cycleBtn.innerText = "⚠️ " + modeLabel;
-        } else if (mode === 'prohibited') {
-            modeLabel = "פריטים אסורים";
-            nextMode = "פריטים פטורים";
-            cycleBtn.innerText = "🔴 " + modeLabel;
-        }
-        
-        cycleBtn.setAttribute('aria-label', `מצב נוכחי: ${modeLabel}. לחץ למעבר למצב ${nextMode}.`);
+    // Keep 6th box out of tab order while visually hidden in conditional mode
+    if (boxExemption200) {
+        const isHidden = mode === 'conditional';
+        boxExemption200.setAttribute('aria-hidden', isHidden ? 'true' : 'false');
+        boxExemption200.setAttribute('tabindex', isHidden ? '-1' : '0');
     }
+
+    // Update 3 View Tabs
+    const tabMap = {
+        'exempt': document.getElementById('tabExempt'),
+        'conditional': document.getElementById('tabConditional'),
+        'prohibited': document.getElementById('tabProhibited')
+    };
+
+    Object.entries(tabMap).forEach(([tabMode, el]) => {
+        if (!el) return;
+        const isActive = tabMode === mode;
+        el.classList.toggle('active', isActive);
+        el.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
 
     // Update Titles
     if (sectionTitle) {

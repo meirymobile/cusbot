@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>מדריך מכס לנוסע השב מחו״ל</title>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.3">
+    <link rel="stylesheet" href="style.css?v=1.5">
 </head>
 
 <body class="blur-mode">
@@ -18,9 +18,9 @@
             <div class="legal-icon">⚖️</div>
             <h3>הבהרה משפטית טרם השימוש</h3>
             <div class="legal-body">
-                המידע המוצג באתר זה הינו חלקי ונועד למטרת <strong>המחשה והכוונה כללית בלבד</strong>, ואינו מהווה תחליף
-                ללשון החוק
-                המלאה, לתקנות המכס הרשמיות או לייעוץ משפטי מקצועי.
+                המידע המוצג באתר זה מתייחס ל<strong>יבוא אישי של נוסע השב מחו״ל בלבד</strong> (אינו חל על יבוא מסחרי),
+                הינו חלקי ונועד למטרת <strong>המחשה והכוונה כללית בלבד</strong>, ואינו מהווה תחליף ללשון החוק המלאה,
+                לתקנות המכס הרשמיות או לייעוץ משפטי מקצועי.
                 <br><br>
                 שימוש במידע והסתמכות עליו (לרבות בחירת מסלול ירוק/אדום) הינם באחריותו הבלעדית של הנוסע. חובת הנוסע לברר
                 ולבדוק את חוקיות הייבוא ועדכניות הפטורים מול רשויות המכס הרשמיות בטרם הכניסה לישראל.
@@ -98,6 +98,7 @@
 
             <h1>ברוכים השבים!</h1>
             <div class="subtitle">המדריך המהיר למכס</div>
+            <div class="personal-import-badge">🧳 כל המידע במדריך זה הינו בנושא יבוא אישי בלבד</div>
         </header>
 
         <main id="main-content" class="main-sections">
@@ -106,11 +107,21 @@
             <!-- Quantity limits in grid style -->
             <section class="card delay-2" aria-labelledby="sectionTitle">
                 <div class="view-controls">
-                    <h2 class="section-title" id="sectionTitle" style="margin-bottom: 0;">✨ כמויות פטורות ממס</h2>
-                    <button class="cycle-view-btn btn-exempt pulse" id="cycleViewBtn" onclick="cycleViewMode()"
-                        aria-label="בורר מצב תצוגה: פריטים פטורים. לחץ למעבר ליבוא מותנה.">
-                        🟢 פריטים פטורים
-                    </button>
+                    <h2 class="section-title" id="sectionTitle">✨ כמויות פטורות ממס</h2>
+                    <div class="view-tabs" role="tablist" aria-label="בחירת קטגוריה">
+                        <button type="button" class="view-tab tab-exempt active" id="tabExempt" role="tab"
+                            aria-selected="true" onclick="setViewMode('exempt')">
+                            🟢 פטורים ממס
+                        </button>
+                        <button type="button" class="view-tab tab-conditional" id="tabConditional" role="tab"
+                            aria-selected="false" onclick="setViewMode('conditional')">
+                            ⚠️ יבוא מותנה
+                        </button>
+                        <button type="button" class="view-tab tab-prohibited" id="tabProhibited" role="tab"
+                            aria-selected="false" onclick="setViewMode('prohibited')">
+                            🔴 אסורים ביבוא
+                        </button>
+                    </div>
                 </div>
 
                 <div class="grid-quotas view-exempt" id="quotasGrid" role="list">
@@ -231,8 +242,8 @@
                     </div>
 
                     <!-- 6. Exemption $200 (replaces Vape in grid) -->
-                    <div class="quota-box" onclick="handleBoxClick('exemption200')" role="listitem" tabindex="0"
-                        onkeydown="handleBoxKeydown(event, 'exemption200')"
+                    <div class="quota-box" id="boxExemption200" onclick="handleBoxClick('exemption200')" role="listitem"
+                        tabindex="0" onkeydown="handleBoxKeydown(event, 'exemption200')"
                         aria-label="פטור כללי 200$ - פטורים ואיסורים">
                         <div class="quota-box-inner">
                             <div class="box-front" style="background: linear-gradient(135deg, #C6F6D5 0%, #9AE6B4 100%); border-color: #9AE6B4;">
@@ -272,7 +283,7 @@
             </div>
 
             <div class="disclaimer delay-4" style="animation-delay: 0.5s;">
-                המידע מוגש לנוחותכם ואינו מחליף את לשון החוק המלא
+                כל המידע באתר הינו בנושא יבוא אישי בלבד, מוגש לנוחותכם ואינו מחליף את לשון החוק המלא
             </div>
 
             <!-- Action button -->
@@ -361,7 +372,7 @@
         </div>
     </div>
 
-    <script src="bot.js?v=1.4"></script>
+    <script src="bot.js?v=1.5"></script>
 </body>
 
 </html>

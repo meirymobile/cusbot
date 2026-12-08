@@ -314,6 +314,19 @@
             font-weight: 500;
         }
 
+        .personal-import-badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 12px;
+            background: #EBF8FF;
+            color: #2B6CB0;
+            border: 1px solid #BEE3F8;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
         .card {
             background: var(--card-bg);
             backdrop-filter: var(--glass-blur);
@@ -411,84 +424,104 @@
         /* Quotas Grid */
         .section-title {
             font-weight: 800;
-            font-size: 16px;
+            font-size: 16.5px;
             margin-bottom: 0;
             color: var(--accent-blue);
-            white-space: nowrap;
-            flex-shrink: 0;
-            text-align: right;
+            text-align: center;
         }
 
         .grid-quotas {
+            position: relative;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 24px;
             perspective: 1000px;
         }
 
-        /* View Control Styles */
+        /* View Control Styles - 3 Separate Colored Tabs */
         .view-controls {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            gap: 15px;
-            flex-wrap: nowrap;
+            flex-direction: column;
+            align-items: stretch;
+            margin-bottom: 22px;
+            gap: 12px;
         }
 
-        .cycle-view-btn {
-            border: none;
-            padding: 10px 20px;
+        .view-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .view-tab {
+            border: 2px solid transparent;
+            padding: 9px 6px;
             border-radius: 12px;
-            font-size: 13.5px;
+            font-family: inherit;
+            font-size: 12.5px;
             font-weight: 800;
             cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             display: flex;
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            color: white;
-            flex-shrink: 0;
-            min-width: 140px;
             justify-content: center;
-            position: relative;
+            gap: 4px;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
 
-        /* Attention Pulse Animation */
-        @keyframes btnPulse {
-            0% { box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.6); }
-            70% { box-shadow: 0 0 0 15px rgba(72, 187, 120, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(72, 187, 120, 0); }
+        /* Exempt Tab (Green) */
+        .view-tab.tab-exempt {
+            background: #F0FFF4;
+            color: #22543D;
+            border-color: #68D391;
         }
 
-        .cycle-view-btn.pulse {
-            animation: btnPulse 2.5s infinite;
-        }
-
-        /* Cycle Colors */
-        .cycle-view-btn.btn-exempt {
+        .view-tab.tab-exempt.active {
             background: linear-gradient(135deg, #48bb78, #38a169);
             color: white;
+            border-color: #2F855A;
+            box-shadow: 0 6px 16px rgba(56, 161, 105, 0.35);
+            transform: translateY(-2px);
         }
 
-        .cycle-view-btn.btn-conditional {
+        /* Conditional Tab (Yellow / Amber) */
+        .view-tab.tab-conditional {
+            background: #FFFFF0;
+            color: #975A16;
+            border-color: #ECC94B;
+        }
+
+        .view-tab.tab-conditional.active {
             background: linear-gradient(135deg, #ecc94b, #d69e2e);
             color: #2d3748;
+            border-color: #B7791F;
+            box-shadow: 0 6px 16px rgba(214, 158, 46, 0.35);
+            transform: translateY(-2px);
         }
 
-        .cycle-view-btn.btn-prohibited {
+        /* Prohibited Tab (Red) */
+        .view-tab.tab-prohibited {
+            background: #FFF5F5;
+            color: #9B2C2C;
+            border-color: #FC8181;
+        }
+
+        .view-tab.tab-prohibited.active {
             background: linear-gradient(135deg, #f56565, #e53e3e);
             color: white;
+            border-color: #C53030;
+            box-shadow: 0 6px 16px rgba(229, 62, 62, 0.35);
+            transform: translateY(-2px);
         }
 
-        .cycle-view-btn:hover {
-            transform: translateY(-2.5px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        .view-tab:hover:not(.active) {
+            transform: translateY(-1px);
+            filter: brightness(0.97);
         }
 
-        .cycle-view-btn:active {
-            transform: translateY(1px) scale(0.96);
+        .view-tab:active {
+            transform: translateY(1px) scale(0.97);
         }
 
         /* Quota Box - General (supports 3 states) */
@@ -497,11 +530,19 @@
             height: 156px;
             perspective: 1000px;
             cursor: pointer;
+            opacity: 1;
+            transition: opacity 0.35s ease;
         }
 
-        /* Conditional view has 5 items: hide 6th box and center the 5th */
+        /* Conditional view has 5 items: take 6th box out of flow without display:none so 3D flip animation still runs when returning */
         .grid-quotas.view-conditional .quota-box:nth-child(6) {
-            display: none;
+            position: absolute;
+            inset-inline-end: 0;
+            bottom: 0;
+            width: calc(50% - 12px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
         }
 
         .grid-quotas.view-conditional .quota-box:nth-child(5) {
@@ -621,20 +662,15 @@
         }
 
         @media (max-width: 480px) {
-            .view-controls {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-                gap: 10px;
+            .view-tabs {
+                gap: 6px;
             }
-            .cycle-view-btn {
-                width: auto;
-                min-width: 110px;
-                padding: 6px 12px;
+            .view-tab {
+                padding: 8px 4px;
                 font-size: 11.5px;
             }
             .section-title {
-                font-size: 14px;
+                font-size: 15px;
             }
         }
 
