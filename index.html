@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>מדריך מכס לנוסע השב מחו״ל</title>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.1">
+    <link rel="stylesheet" href="style.css?v=1.3">
 </head>
 
 <body class="blur-mode">
@@ -31,7 +31,7 @@
         </div>
     </div>
 
-    <div class="container main-content-wrapper" role="main">
+    <div class="container main-content-wrapper">
         <header role="banner">
 
             <!-- Animation scene - airplane landing on runway -->
@@ -116,7 +116,7 @@
                 <div class="grid-quotas view-exempt" id="quotasGrid" role="list">
                     <!-- 1. Alcohol -->
                     <div class="quota-box" onclick="handleBoxClick('alcohol')" role="listitem" tabindex="0"
-                        onkeypress="if(event.key==='Enter')handleBoxClick('alcohol')"
+                        onkeydown="handleBoxKeydown(event, 'alcohol')"
                         aria-label="אלכוהול - פטורים ואיסורים">
                         <div class="quota-box-inner">
                             <div class="box-front">
@@ -139,7 +139,7 @@
 
                     <!-- 2. Tobacco -->
                     <div class="quota-box" onclick="handleBoxClick('tobacco')" role="listitem" tabindex="0"
-                        onkeypress="if(event.key==='Enter')handleBoxClick('tobacco')"
+                        onkeydown="handleBoxKeydown(event, 'tobacco')"
                         aria-label="טבק וסיגריות - פטורים ואיסורים">
                         <div class="quota-box-inner">
                             <div class="box-front">
@@ -164,7 +164,7 @@
 
                     <!-- 4. Perfume -->
                     <div class="quota-box" onclick="handleBoxClick('perfume')" role="listitem" tabindex="0"
-                        onkeypress="if(event.key==='Enter')handleBoxClick('perfume')"
+                        onkeydown="handleBoxKeydown(event, 'perfume')"
                         aria-label="בשמים - פטורים ואיסורים">
                         <div class="quota-box-inner">
                             <div class="box-front">
@@ -174,7 +174,7 @@
                             </div>
                             <div class="box-back-prohibited">
                                 <div class="icon-circle" aria-hidden="true">🌱</div>
-                                <h3>צמחים וזרעים</h3>
+                                <h3>פירות, צמחים וזרעים</h3>
                                 <span class="quota-box-mobile-hint">❌ דורש אישור</span>
                             </div>
                             <div class="box-back-conditional">
@@ -187,7 +187,7 @@
 
                     <!-- 5. Food -->
                     <div class="quota-box" onclick="handleBoxClick('food')" role="listitem" tabindex="0"
-                        onkeypress="if(event.key==='Enter')handleBoxClick('food')" aria-label="מזון - פטורים ואיסורים">
+                        onkeydown="handleBoxKeydown(event, 'food')" aria-label="מזון - פטורים ואיסורים">
                         <div class="quota-box-inner">
                             <div class="box-front">
                                 <div class="icon-circle" aria-hidden="true">🍏</div>
@@ -196,8 +196,8 @@
                             </div>
                             <div class="box-back-prohibited">
                                 <div class="icon-circle" aria-hidden="true">🥩</div>
-                                <h3>מוצרי בשר</h3>
-                                <span class="quota-box-mobile-hint">❌ אסור מהחי</span>
+                                <h3>מוצרי בשר, חלב ומזון לתינוקות</h3>
+                                <span class="quota-box-mobile-hint">❌ איסור יבוא</span>
                             </div>
                             <div class="box-back-conditional">
                                 <div class="icon-circle" aria-hidden="true">📶</div>
@@ -209,7 +209,7 @@
 
                     <!-- 6. Clothes -->
                     <div class="quota-box" onclick="handleBoxClick('clothes')" role="listitem" tabindex="0"
-                        onkeypress="if(event.key==='Enter')handleBoxClick('clothes')"
+                        onkeydown="handleBoxKeydown(event, 'clothes')"
                         aria-label="הלבשה - פטורים ואיסורים">
                         <div class="quota-box-inner">
                             <div class="box-front">
@@ -218,9 +218,9 @@
                                 <span class="quota-box-mobile-hint">👆 לפירוט</span>
                             </div>
                             <div class="box-back-prohibited">
-                                <div class="icon-circle" aria-hidden="true">🍏</div>
-                                <h3>פירות וירקות</h3>
-                                <span class="quota-box-mobile-hint">❌ סכנת מזיקים</span>
+                                <div class="icon-circle" aria-hidden="true">🚫</div>
+                                <h3>חומרי הסתה ופורנוגרפיה</h3>
+                                <span class="quota-box-mobile-hint">❌ אסור בהחלט</span>
                             </div>
                             <div class="box-back-conditional">
                                 <div class="icon-circle" aria-hidden="true">🛴</div>
@@ -232,7 +232,7 @@
 
                     <!-- 6. Exemption $200 (replaces Vape in grid) -->
                     <div class="quota-box" onclick="handleBoxClick('exemption200')" role="listitem" tabindex="0"
-                        onkeypress="if(event.key==='Enter')handleBoxClick('exemption200')"
+                        onkeydown="handleBoxKeydown(event, 'exemption200')"
                         aria-label="פטור כללי 200$ - פטורים ואיסורים">
                         <div class="quota-box-inner">
                             <div class="box-front" style="background: linear-gradient(135deg, #C6F6D5 0%, #9AE6B4 100%); border-color: #9AE6B4;">
@@ -241,14 +241,9 @@
                                 <span class="quota-box-mobile-hint" style="background: rgba(255,255,255,0.6); color: #22543D;">👆 לשאר הפריטים</span>
                             </div>
                             <div class="box-back-prohibited">
-                                <div class="icon-circle" aria-hidden="true">🥛</div>
-                                <h3>חלב ומזון לתינוקות</h3>
-                                <span class="quota-box-mobile-hint">❌ איסור גורף</span>
-                            </div>
-                            <div class="box-back-conditional">
-                                <div class="icon-circle" aria-hidden="true">🔴</div>
-                                <h3>מכשירי לייזר</h3>
-                                <span class="quota-box-mobile-hint">⚠️ אישור ודגם</span>
+                                <div class="icon-circle" aria-hidden="true">🪙</div>
+                                <h3>מטבעות כוזבים</h3>
+                                <span class="quota-box-mobile-hint">❌ אסור בהחלט</span>
                             </div>
                         </div>
                     </div>
@@ -285,6 +280,7 @@
                 class="action-btn delay-4" style="animation-delay: 0.6s;" target="_blank">
                 📖 למדריך המכס המלא (PDF)
             </a>
+        </main>
     </div>
 
     <!-- Customs Chatbot -->
@@ -336,9 +332,9 @@
                 <div class="msg bot">שלום! 👋 אני נציג המכס הווירטואלי שלכם. אני כאן כדי לעזור בחישובי מיסים, כמויות
                     פרטיות מותרות, והנחיות ליבוא אישי. איך אפשר לעזור היום? 😊</div>
                 <div class="quick-replies">
-                    <button class="quick-btn" onclick="handleQuickReply('אנחנו 3 אנשים, מה הפטור שלנו?')">�‍👩‍👧‍👦
+                    <button class="quick-btn" onclick="handleQuickReply('אנחנו 3 אנשים, מה הפטור שלנו?')">👨‍👩‍👧‍👦
                         פטור למשפחה</button>
-                    <button class="quick-btn" onclick="handleQuickReply('כמה מס יש על דייסון שעולה 400 דולר?')">� מס על
+                    <button class="quick-btn" onclick="handleQuickReply('כמה מס יש על דייסון שעולה 400 דולר?')">🧹 מס על
                         דייסון</button>
                     <button class="quick-btn" onclick="handleQuickReply('הבאתי 15 חולצות חדשות, האם זה בסדר?')">👕 כמות
                         בגדים</button>
@@ -365,7 +361,7 @@
         </div>
     </div>
 
-    <script src="bot.js?v=1.1"></script>
+    <script src="bot.js?v=1.3"></script>
 </body>
 
 </html>

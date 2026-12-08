@@ -2,9 +2,9 @@ const modalData = {
     'alcohol': {
         icon: '🍷',
         title: 'משקאות אלכוהוליים / יינות',
-        body: `הפטור הינו לנוסע מעל גיל 18 במגבלות ההבאות:
+        body: `הפטור הינו לנוסע מעל גיל 18 במגבלות הבאות:
             <ul>
-                <li><strong>משקה חריף (ויסקי/וודקה כו'):</strong> עד 1 ליטר בלבד.</li>
+                <li><strong>משקה חריף (ויסקי/וודקה וכו'):</strong> עד 1 ליטר בלבד.</li>
                 <li><strong>יין:</strong> עד 2 ליטר בלבד.</li>
             </ul>
             <div class="example-box">
@@ -46,7 +46,7 @@ const modalData = {
             </ul>
             <div class="example-box">
                 <strong>💡 דגש:</strong><br>
-                גם בפריטים לשימוש אישי, על הכמות להיות סבירה לצרכיו של הנוסע. כמות מסחרית (למשל 20 חולצות זהות) עלולה להיחשב לייבוא מסחרי ולחייב תשלום מס.
+                גם בפריטים לשימוש אישי, על הכמות להיות סבירה כמטען יד של נוסע ולצרכיו. כמות מסחרית (למשל 20 חולצות זהות) עלולה להיחשב לייבוא מסחרי ולחייב תשלום מס.
             </div>`
     },
     'food': {
@@ -65,7 +65,7 @@ const modalData = {
     'exemption200': {
         icon: '💵',
         title: 'פטור אישי עד $200',
-        body: `כל פריט שאינו נכלל בקטגוריות האחרות (למשל אלקטרוניקה, צעצועים, פריטי הלבשה שאינם לשימוש עצמי) - נכנס תחת פטור זה!
+        body: `כל פריט שאינו נכלל בקטגוריות האחרות, יכול לקבל פטור במידה ואינו חורג מסכום של 200$ והוא לשימוש עצמי.
             <ul>
                 <li><strong>סכום:</strong> עד 200$ לאדם.</li>
                 <li><strong>כלל איחוד פטורים:</strong> הפטור הינו אישי ולא ניתן לצרף פטורים של מספר נוסעים כדי להביא מוצר אחד יקר.</li>
@@ -81,7 +81,8 @@ const modalData = {
         title: 'נשק ותחמושת',
         body: `איסור ייבוא נשק, תחמושת וחומרים נפיצים ללא היתר מיוחד מהמשרד לביטחון לאומי וצה"ל.
             <ul>
-                <li><strong>נשק קר:</strong> סכינים, אגרופנים וכלי תקיפה אחרים אסורים גם הם.</li>
+                <li><strong>איירסופט ורוגטקות:</strong> חל איסור על ייבוא כלי איירסופט וחלקיהם וכן רוגטקות.</li>
+                <li><strong>נשק קר וכלי תקיפה:</strong> אגרופנים וכלי תקיפה אחרים אסורים גם הם.</li>
                 <li><strong>חיקויים:</strong> צעצועים הנראים כנשק אמיתי עלולים להיחשב כאסורים.</li>
             </ul>`
     },
@@ -95,100 +96,83 @@ const modalData = {
                 <li><strong>ענישה:</strong> עבירות סמים גוררות הליכים פליליים חמורים.</li>
             </ul>`
     },
-    'dairyAndFormula': {
-        icon: '🥛',
-        title: 'מוצרי חלב ומזון לתינוקות',
-        body: `איסור על ייבוא מוצרי חלב ותרכובות מזון לתינוקות מחו"ל.
-            <ul>
-                <li><strong>מוצרי חלב:</strong> חל איסור גורף למעט גבינות קשות (עד 1 ק"ג).</li>
-                <li><strong>מזון לתינוקות:</strong> חל איסור על ייבוא תרכובות מזון לתינוקות (תמ"ל).</li>
-            </ul>`
-    },
     'plants': {
         icon: '🌱',
-        title: 'צמחים וזרעים',
-        body: `חל איסור מוחלט על הכנסת חומר צמחי (שתילים, זרעים, פקעות) ללא היתר ייבוא ותעודת בריאות ממשרד החקלאות.
+        title: 'פירות, צמחים וזרעים',
+        links: [
+            { label: '🌐 משרד החקלאות - הנחיות יבוא פירות, צמחים וזרעים', url: 'https://www.gov.il/he/pages/import_licenses_plants_and_plant_products' }
+        ],
+        body: `חל איסור מוחלט על הכנסת פירות, צמחים, זרעים, חלקי צמחים, פקעות וכיו"ב ללא היתר ייבוא ותעודת בריאות ממשרד החקלאות.
             <ul>
                 <li>מטרת האיסור: מניעת חדירת מזיקים ומחלות לצמחייה בישראל.</li>
+                <li>ניתן להתעדכן בהנחיות ובהגבלות באתר משרד החקלאות.</li>
             </ul>`
     },
-    'meat': {
+    'meatDairyFormula': {
         icon: '🥩',
-        title: 'מוצרי בשר ומוצרים מהחי',
-        body: `איסור על ייבוא מוצרי בשר ומוצרים מהחי.
+        title: 'מוצרי בשר, חלב ומזון לתינוקות',
+        body: `חל איסור לייבא ביבוא אישי מזון המכיל בשר (למעט שימורים המכילים בשר), מזון המכיל חלב (למעט גבינות קשות, מוצרי חלב משומרים, אבקות חלב, ממתקים ומשקאות המכילים חלב), וכן תרכובות מזון לתינוקות ולפעוטות.`
+    },
+    'incitementAndPorn': {
+        icon: '🚫',
+        title: 'חומרי הסתה ופורנוגרפיה',
+        body: `חל איסור מוחלט על הכנסת חומרי הסתה ופורנוגרפיה לישראל:
             <ul>
-                <li>משרד החקלאות מחרים מוצרים אלו למניעת מחלות בעלי חיים וסיכונים בריאותיים.</li>
+                <li><strong>הסתה וטרור:</strong> טובין שיש בהם כדי להסית לאלימות, לטרור או לגזענות, וכן טובין שיש בהם גילוי של הזדהות עם ארגון טרור או אהדה כלפיו.</li>
+                <li><strong>פורנוגרפיה:</strong> מוצרים פרוצים או מגונים.</li>
             </ul>`
     },
-    'produce': {
-        icon: '🍏',
-        title: 'פירות וירקות טריים',
-        body: `חל איסור מוחלט על הכנסת פירות וירקות טריים לישראל.
+    'counterfeitCoins': {
+        icon: '🪙',
+        title: 'מטבעות כוזבים',
+        body: `חל איסור מוחלט על הכנסת מטבעות כוזבים לישראל:
             <ul>
-                <li><strong>החרמה:</strong> גם כמויות קטנות לשימוש עצמי יוחרמו בכניסה לארץ כדי למנוע חדירת מזיקים חקלאיים.</li>
+                <li><strong>זיופים וחיקויים:</strong> זיופים וחיקויים של מטבעות, שטרות ומסמכים (לרבות טופסי חשבון מכר, מסמכי העדפה או תעודות מקור).</li>
             </ul>`
     },
+    // --- Conditional Items Modal Data ---
     'drones': {
         icon: '🚁',
         title: 'רחפנים וציוד טיסה',
-        link: 'https://www.gov.il/he/service/personal_import_wireless_equipment_license',
-        body: `ייבוא רחפנים מותנה באישור משרד התקשורת (פטור ניתן רק לדגמים ברשימה המאושרת) ורשות התעופה האזרחית.
-            <ul>
-                <li><strong>תדרים:</strong> חובה לוודא תדרים מותרים (2.4GHz או 5.8GHz בלבד).</li>
-                <li><strong>שימוש:</strong> רחפנים לשימוש מסחרי דורשים רישוי נוסף.</li>
-            </ul>
-            <div class="example-box">
-                <strong>💡 דוגמה:</strong> רחפן שפועל בתדר "צבאי" או חסום עלול להיתפס במכס ויידרש אישור פרטני ממשרד התקשורת.
-            </div>`
+        links: [
+            { label: '🌐 משרד התקשורת - יבוא אישי של ציוד אלחוטי ורחפנים', url: 'https://www.gov.il/he/service/approval_of_wireless_equipment_imported' }
+        ],
+        body: `להלן קישור למשרד התקשורת לבירור המידע וההגבלות.`
     },
     'autoParts': {
         icon: '⚙️',
         title: 'חלקי חילוף לרכב',
-        link: 'https://www.gov.il/he/departments/guides/import_car_parts',
-        body: `ייבוא חלקי חילוף מותנה ב"צו יבוא חופשי" של משרד התחבורה.
-            <ul>
-                <li><strong>חלקי בטיחות:</strong> (בלמים, היגוי, תאורה) דורשים אישור משרד התחבורה ובדיקה של בוחן.</li>
-                <li><strong>חלקים קוסמטיים:</strong> פטורים ברובם אם הם לשימוש אישי ומיובאים במינון סביר.</li>
-            </ul>`
-    },
-    'laser': {
-        icon: '🔴',
-        title: 'מכשירי לייזר',
-        link: 'https://www.gov.il/he/departments/units/personal_import',
-        body: `על פי פקודת המכס וצו הגנת הצרכן, ייבוא צייני לייזר מוגבל.
-            <ul>
-                <li><strong>עוצמה:</strong> חל איסור על ייבוא לייזרים בעוצמה שמעל 1 מיליוואט (mW) ללא אישור משרד הכלכלה.</li>
-                <li><strong>בטיחות:</strong> מטרת האיסור היא למנוע פגיעה בעיניים וסינוור מטוסים.</li>
-            </ul>`
+        links: [
+            { label: '🌐 משרד התחבורה - יבוא כלי רכב ומוצרי תעבורה', url: 'https://www.gov.il/he/pages/forms_import_vehicles_and_transport_products' }
+        ],
+        body: `להלן קישור למשרד התחבורה לבירור המידע וההגבלות.`
     },
     'helmets': {
         icon: '🪖',
         title: 'קסדות מגן',
-        link: 'https://www.gov.il/he/departments/guides/import_car_parts',
-        body: `קסדות לאופנועים ולרכיבה מותנות בעמידה בתקני בטיחות בינלאומיים (כגון DOT או ECE 22.05).
-            <ul>
-                <li><strong>בדיקה:</strong> קסדה ללא תו תקן ברור עלולה להיעצר לבדיקת מעבדה של מכון התקנים.</li>
-            </ul>`
+        links: [
+            { label: '🌐 משרד הכלכלה - יבוא אישי', url: 'https://apps.economy.gov.il/Apps/PersonalImport/' },
+            { label: '🌐 מכון התקנים הישראלי - יבואנים ותקנים', url: 'https://www.sii.org.il/he/importers/' }
+        ],
+        body: `להלן קישור למשרד הכלכלה ומכון התקנים לבירור המידע וההגבלות.`
     },
     'wireless': {
         icon: '📶',
         title: 'ציוד אלחוטי ותקשורת',
-        link: 'https://www.gov.il/he/service/personal_import_wireless_equipment_license',
-        body: `מכשירי שידור, מוניטורים לתינוק, נתבים (Routers) עוצמתיים וציוד קצה אחר.
-            <ul>
-                <li><strong>אישור:</strong> מחויב באישור של משרד התקשורת כדי לוודא שאינו חוסם תדרים חיוניים.</li>
-            </ul>`
+        links: [
+            { label: '🌐 משרד התקשורת - יבוא אישי של ציוד אלחוטי', url: 'https://www.gov.il/he/service/approval_of_wireless_equipment_imported' }
+        ],
+        body: `להלן קישור למשרד התקשורת לבירור המידע וההגבלות.`
     },
     'electricVehicles': {
         icon: '🛴',
         title: 'קורקינטים ואופניים חשמליים',
-        link: 'https://www.gov.il/he/departments/guides/import_car_parts',
-        body: `ייבוא אישי של כלים חשמליים מותנה בעמידה בתקנים מחמירים (ת"י 6116):
-            <ul>
-                <li><strong>מהירות:</strong> עד 25 קמ"ש בלבד.</li>
-                <li><strong>הספק:</strong> עד 250 וואט בלבד.</li>
-                <li><strong>גיל:</strong> שימוש מעל גיל 16 בלבד. כל חריגה מהתקן הופכת את הכלי לאסור ליבוא.</li>
-            </ul>`
+        links: [
+            { label: '🌐 משרד התחבורה - תקנות גלגינוע ואופניים חשמליים', url: 'https://www.gov.il/he/pages/regulations_scooter' },
+            { label: '🌐 משרד הכלכלה - יבוא אישי של קורקינט חשמלי', url: 'https://apps.economy.gov.il/Apps/PersonalImport/Product/Index/534' },
+            { label: '🌐 מכון התקנים הישראלי - יבואנים ותקנים', url: 'https://www.sii.org.il/he/importers/' }
+        ],
+        body: `להלן קישור למשרד התחבורה, משרד הכלכלה ומכון התקנים לבירור המידע וההגבלות.`
     }
 };
 
@@ -224,11 +208,11 @@ function openModal(type) {
     const footerNote = document.getElementById('modalFooterNote');
 
     // Item Groups for Footer Logic
-    const prohibitedIds = ['weapons', 'dangerousDrugs', 'dairyAndFormula', 'plants', 'meat', 'produce'];
-    const conditionalIds = ['drones', 'autoParts', 'laser', 'helmets', 'wireless', 'electricVehicles'];
+    const prohibitedIds = ['weapons', 'dangerousDrugs', 'plants', 'meatDairyFormula', 'incitementAndPorn', 'counterfeitCoins'];
+    const conditionalIds = ['drones', 'autoParts', 'helmets', 'wireless', 'electricVehicles'];
 
     if (prohibitedIds.includes(type)) {
-        footerNote.innerHTML = '🚫 <strong>פריט זה אסור לייבוא!</strong> אי ציות עלול לגרור החרמה וקנס.';
+        footerNote.innerHTML = '🚫 <strong>פריט זה אסור ליבוא!</strong> אי ציות עלול לגרור החרמה וענישה אזרחית / פלילית.';
         footerNote.style.color = '#C53030';
         footerNote.style.background = '#FFF5F5';
         footerNote.style.border = '1px solid #FC8181';
@@ -244,13 +228,12 @@ function openModal(type) {
         footerNote.style.border = '1px dashed #FC8181';
     }
 
-    if (data.link) {
-        footerNote.innerHTML += `
-            <div style="margin-top: 15px;">
-                <a href="${data.link}" target="_blank" class="modal-link-btn">
-                    🌐 למידע והוצאת אישור - אתר הממשלה
-                </a>
-            </div>`;
+    const links = data.links || (data.link ? [{ label: '🌐 למידע והוצאת אישור - אתר הממשלה', url: data.link }] : []);
+    if (links.length > 0) {
+        const linksHtml = links
+            .map(item => `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="modal-link-btn">${item.label}</a>`)
+            .join('');
+        footerNote.innerHTML += `<div class="modal-links-group">${linksHtml}</div>`;
     }
 
     modal.classList.add('active');
@@ -266,6 +249,12 @@ function closeModal(e) {
         modal.classList.remove('active');
     }
 }
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+        closeModalBtn();
+    }
+});
 
 // --- Multi-View Logic ---
 let currentViewMode = 'exempt';
@@ -323,7 +312,8 @@ function handleBoxClick(type) {
     if (currentViewMode === 'prohibited') {
         const prohibitedMap = {
             'alcohol': 'weapons', 'tobacco': 'dangerousDrugs',
-            'perfume': 'plants', 'food': 'meat', 'clothes': 'produce'
+            'perfume': 'plants', 'food': 'meatDairyFormula', 'clothes': 'incitementAndPorn',
+            'exemption200': 'counterfeitCoins'
         };
         openModal(prohibitedMap[type] || type);
     } else if (currentViewMode === 'conditional') {
@@ -331,9 +321,17 @@ function handleBoxClick(type) {
             'alcohol': 'drones', 'tobacco': 'autoParts',
             'perfume': 'helmets', 'food': 'wireless', 'clothes': 'electricVehicles'
         };
-        openModal(conditionalMap[type] || type);
+        if (!conditionalMap[type]) return;
+        openModal(conditionalMap[type]);
     } else {
         openModal(type);
+    }
+}
+
+function handleBoxKeydown(event, type) {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        handleBoxClick(type);
     }
 }
 
@@ -351,7 +349,7 @@ const botBtn = document.getElementById('botBtn');
 const botHintBubble = document.getElementById('botHintBubble');
 
 setInterval(() => {
-    if (botBtn) {
+    if (botBtn && window.getComputedStyle(botBtn).display !== 'none') {
         // Jump animation
         botBtn.classList.add('jump');
         setTimeout(() => { botBtn.classList.remove('jump'); }, 600);
@@ -468,7 +466,7 @@ const foodDictionaries = {
         message: "🍏🍅 <strong>תוצרת חקלאית טרייה:</strong> חל איסור מוחלט על הכנסת פירות וירקות טריים לישראל (כדי למנוע הכנסת מזיקים). פריטים אלו יוחרמו בכניסה."
     },
     dry: {
-        keywords: /שוקולד|חטיף|ממתק|פסטה|אגוז|קדשיו|שקדים|פיצוח|ביגלה|במבה|קפה|תה|שימורים|שמן|דבש|סוכר|עוגיות|חלווה|בורגול|אורז/,
+        keywords: /שוקולד|חטיף|ממתק|פסטה|אגוז|קשיו|שקדים|פיצוח|ביגלה|במבה|קפה|תה|שימורים|שמן|דבש|סוכר|עוגיות|חלווה|בורגול|אורז/,
         limitMsg: "📦 <strong>מזון יבש ומעובד:</strong> מותר להביא עד 3 ק\"ג סך הכל, ועד 1 ק\"ג לכל סוג מזון בודד."
     },
     spices: {
@@ -610,12 +608,12 @@ function processBotResponse(text) {
 
         if (priceUSD > 200) {
             needsRedPath = true;
-            let taxPercent = isVatOnly ? 17 : (isHighTax ? 31 : 17);
+            let taxPercent = isVatOnly ? 18 : (isHighTax ? 31 : 18);
             let taxILS = Math.round(priceUSD * 3.7 * (taxPercent / 100));
 
             let itemAdvice = `📦 <strong>${item}:</strong> מחיר של $${Math.round(priceUSD)} חורג מפטור ה-200$. `;
             if (isVatOnly) {
-                itemAdvice += `מכיוון שמדובר במוצר מחשוב/תקשורת, תשלם <strong>מע"מ בלבד (17%)</strong>.`;
+                itemAdvice += `מכיוון שמדובר במוצר מחשוב/תקשורת, תשלם <strong>מע"מ בלבד (18%)</strong>.`;
             } else {
                 itemAdvice += `תצטרך לשלם מיסים (מע"מ + מכס/מס קנייה במידת הצורך) על <strong>כל ערך המוצר</strong>.`;
             }
@@ -711,7 +709,7 @@ function processBotResponse(text) {
         } else if (query.includes('משפחה') || query.includes('ביחד') || query.includes('לאחד')) {
             response = '💡 <strong>איחוד פטורים:</strong> חשוב לדעת - <strong>לא ניתן לאחד פטורים!</strong> אם זוג קונה טלוויזיה ב-300 דולר, הם לא יכולים "לחבר" את ה-200 של כל אחד. הם ישלמו מס על כל ה-300 דולר. הפטור של 200$ תקף רק למוצרים שערכם הבודד פחות מ-200$.';
         } else if (query.includes('תודה')) {
-            response = 'בשמח רבה! ברוכים השבים ארצה. ✈️ אם יש עוד משהו, אני כאן.';
+            response = 'בשמחה רבה! ברוכים השבים ארצה. ✈️ אם יש עוד משהו, אני כאן.';
         } else {
             response = 'אני מבין... כדי שאוכל לתת תשובה מדויקת, כדאי לציין מה קנית ובאיזה מחיר (למשל: "קניתי דייסון ב-400 יורו"). תוכל גם לעיין ב<a href=\"https://www.gov.il/BlobFolder/guide/customs-guide-for-returning-traveler/he/Guides_customs_Guides_customsreturningpassanger_new.pdf\" target=\"_blank\">מדריך הרשמי</a>.';
         }
