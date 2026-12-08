@@ -709,7 +709,7 @@ function processBotResponse(text) {
         } else if (query.includes('תודה')) {
             response = 'בשמחה רבה! ברוכים השבים ארצה. ✈️ אם יש עוד משהו, אני כאן.';
         } else {
-            response = 'אני מבין... כדי שאוכל לתת תשובה מדויקת, כדאי לציין מה קנית ובאיזה מחיר (למשל: "קניתי דייסון ב-400 יורו"). תוכל גם לעיין ב<a href=\"https://www.gov.il/BlobFolder/guide/customs-guide-for-returning-traveler/he/Guides_customs_Guides_customsreturningpassanger_new.pdf\" target=\"_blank\">מדריך הרשמי</a>.';
+            response = 'אני מבין... כדי שאוכל לתת תשובה מדויקת, כדאי לציין מה קנית ובאיזה מחיר (למשל: "קניתי דייסון ב-400 יורו"). תוכל גם לעיין ב<a href=\"https://www.gov.il/he/pages/customs-guide-for-returning-traveler\" target=\"_blank\" rel=\"noopener noreferrer\">מדריך הרשמי</a>.';
         }
     }
 
